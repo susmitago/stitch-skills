@@ -369,6 +369,8 @@ skills/<skill-name>/
 
 ## Adding New Skills
 
+Before submitting a skill, read the [contribution requirements](CONTRIBUTING.md). If an example contains credentials or private project data, follow the [security reporting process](SECURITY.md) and remove those values from public samples.
+
 All new skills need to follow the file structure above to implement the Agent Skills open standard.
 
 ### Great candidates for new skills
