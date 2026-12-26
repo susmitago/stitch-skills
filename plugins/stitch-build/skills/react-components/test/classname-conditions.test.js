@@ -48,6 +48,6 @@ for (const expression of [
   test(`still rejects hex strings in resulting classes: ${expression}`, () => {
     const result = validate(expression);
     assert.equal(result.status, 1, result.stdout + result.stderr);
-    assert.match(result.stderr, /hardcoded hex/);
+    assert.match(result.stderr, /hardcoded colors/);
   });
 }

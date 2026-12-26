@@ -19,6 +19,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const HEX_COLOR_REGEX = /#[0-9A-Fa-f]{3,8}\b/;
+// A color function given numbers, as in `bg-[rgb(18,52,86)]` or `text-[hsl(210_50%_40%)]`.
+// One that reads a theme token, such as `rgb(var(--brand))`, is not hardcoded.
+const COLOR_FUNCTION_REGEX = /(?<![a-z-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\([\s_]*[-+.]?\d/i;
+// `fill-[url(#fade)]` points at an SVG element, however much its id looks like a color.
+const URL_REFERENCE_REGEX = /\burl\([^)]*\)/gi;
+
+function hasHardcodedColor(text) {
+  const classes = text.replace(URL_REFERENCE_REGEX, '');
+  return HEX_COLOR_REGEX.test(classes) || COLOR_FUNCTION_REGEX.test(classes);
+}
 
 async function validateComponent(filePath) {
   if (!filePath) {
@@ -51,7 +61,7 @@ async function validateComponent(filePath) {
       }
       const text = node.type === 'StringLiteral' ? node.value
         : node.type === 'TemplateElement' ? (node.cooked ?? node.raw) : null;
-      if (typeof text === 'string' && HEX_COLOR_REGEX.test(text)) {
+      if (typeof text === 'string' && hasHardcodedColor(text)) {
         tailwindIssues.push(text);
       }
       for (const key in node) {
@@ -89,10 +99,10 @@ async function validateComponent(filePath) {
     }
 
     if (tailwindIssues.length === 0) {
-      console.log("✅ No hardcoded hex values found.");
+      console.log("✅ No hardcoded color values found.");
     } else {
-      console.error(`❌ STYLE: Found ${tailwindIssues.length} hardcoded hex codes.`);
-      tailwindIssues.forEach(hex => console.error(`   - ${hex}`));
+      console.error(`❌ STYLE: Found ${tailwindIssues.length} hardcoded colors.`);
+      tailwindIssues.forEach(color => console.error(`   - ${color}`));
     }
 
     if (hasInterface && tailwindIssues.length === 0) {

@@ -28,7 +28,7 @@ for (const markup of [
   test(`rejects raw colors in ${markup}`, () => {
     const result = validate(markup);
     assert.equal(result.status, 1, result.stdout + result.stderr);
-    assert.match(result.stderr, /hardcoded hex/);
+    assert.match(result.stderr, /hardcoded colors/);
   });
 }
 

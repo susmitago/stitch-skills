@@ -52,7 +52,7 @@ for (const [name, source, color] of [
   test(`rejects raw colors in ${name}`, () => {
     const result = validate(source);
     assert.equal(result.status, 1, result.stdout + result.stderr);
-    assert.match(result.stderr, /Found 1 hardcoded hex codes/);
+    assert.match(result.stderr, /Found 1 hardcoded colors/);
     assert.ok(result.stderr.includes(`- ${color}`), result.stderr);
   });
 }
